@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Better Payments",
-  description: "Escrow payments on Stellar",
+  title: "Better Payments | Stellar Testnet",
+  description: "Send XLM and manage escrow payments on Stellar",
 };
 
 export const viewport: Viewport = {

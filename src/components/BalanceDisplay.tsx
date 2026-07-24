@@ -73,10 +73,10 @@ export function BalanceDisplay() {
 
   return (
     <div className="flex w-full flex-col items-center gap-2 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-      <div className="text-sm text-zinc-500 dark:text-zinc-400">
+      <div className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
         XLM Balance
       </div>
-      <div className="text-2xl font-semibold">
+      <div className="text-2xl font-semibold text-zinc-900 dark:text-white">
         {loading ? (
           <SkeletonLoader className="h-8 w-32" />
         ) : balance !== null ? (
@@ -91,7 +91,7 @@ export function BalanceDisplay() {
           type="button"
           onClick={handleFund}
           disabled={funding}
-          className="mt-1 min-h-[44px] rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="mt-1 min-h-[44px] rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
         >
           {funding ? "Funding..." : "Fund with Friendbot"}
         </button>

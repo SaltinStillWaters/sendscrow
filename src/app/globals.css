@@ -4,12 +4,20 @@
   --background: #ffffff;
   --foreground: #171717;
   --border: #e4e4e7;
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
+  --color-indigo-50: var(--indigo-50);
+  --color-indigo-100: var(--indigo-100);
+  --color-indigo-600: var(--indigo-600);
+  --color-indigo-700: var(--indigo-700);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -19,13 +27,17 @@
     --background: #0a0a0a;
     --foreground: #ededed;
     --border: #27272a;
+    --indigo-50: #1e1b4b;
+    --indigo-100: #312e81;
+    --indigo-600: #6366f1;
+    --indigo-700: #818cf8;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
 input,
@@ -35,6 +47,11 @@ button {
 
 input:focus,
 button:focus-visible {
-  outline: 2px solid var(--color-blue-500, #3b82f6);
+  outline: 2px solid var(--color-indigo-500, #6366f1);
   outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-indigo-100);
+  color: var(--color-indigo-900);
 }

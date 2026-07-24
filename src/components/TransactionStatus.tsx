@@ -53,8 +53,8 @@ export function TransactionStatus({
       )}
 
       {status === "success" && hash && (
-        <div className="flex flex-col gap-1 text-emerald-700 dark:text-emerald-400">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col gap-2 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+          <div className="flex items-center gap-2 font-medium">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             {successMessage}
           </div>
@@ -62,7 +62,7 @@ export function TransactionStatus({
             href={`https://stellar.expert/explorer/testnet/tx/${hash}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all text-blue-600 hover:underline dark:text-blue-400"
+            className="break-all text-xs text-indigo-600 hover:underline dark:text-indigo-400"
           >
             View transaction: {hash}
           </a>
@@ -70,8 +70,8 @@ export function TransactionStatus({
       )}
 
       {status === "error" && (
-        <div className="flex flex-col gap-1 text-red-600 dark:text-red-400">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+          <div className="flex items-center gap-2 font-medium">
             <XCircle className="h-4 w-4" aria-hidden="true" />
             {errorMessage}
           </div>

@@ -26,7 +26,7 @@ export function ConnectButton() {
       type="button"
       onClick={handleClick}
       disabled={loading}
-      className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50"
+      className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:opacity-50"
     >
       {loading ? (
         "Connecting..."

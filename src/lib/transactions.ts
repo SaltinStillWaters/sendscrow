@@ -2,6 +2,7 @@ import {
   Asset,
   BASE_FEE,
   Contract,
+  Memo,
   nativeToScVal,
   Operation,
   rpc,
@@ -33,7 +34,8 @@ export interface SorobanSubmitResult {
 export async function buildPaymentTx(
   source: string,
   destination: string,
-  amount: string
+  amount: string,
+  memoText?: string
 ): Promise<string> {
   if (!StrKey.isValidEd25519PublicKey(destination)) {
     throw new Error("Invalid destination Stellar address");
@@ -41,10 +43,16 @@ export async function buildPaymentTx(
 
   const account = await horizon.loadAccount(source);
 
-  const transaction = new TransactionBuilder(account, {
+  const builder = new TransactionBuilder(account, {
     fee: BASE_FEE,
     networkPassphrase: NETWORK_PASSPHRASE,
-  })
+  });
+
+  if (memoText?.trim()) {
+    builder.addMemo(Memo.text(memoText.trim()));
+  }
+
+  const transaction = builder
     .addOperation(
       Operation.payment({
         destination,

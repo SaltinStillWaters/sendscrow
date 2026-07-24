@@ -23,6 +23,7 @@ A sample escrow contract invocation on Testnet:
 
 ## Features
 
+- **Send XLM**: a simple classic payment form with destination, amount, optional memo, and transaction hash feedback.
 - **Multi-wallet support**: Freighter, LOBSTR, xBull, and Albedo (via Stellar Wallets Kit), with silent reconnect persisted across sessions.
 - **Full escrow lifecycle**: create → fund → release, plus **timeout refunds**, **disputes**, and **arbitrated resolution**.
 - **Inter-contract calls**: the escrow contract moves XLM through a configurable Stellar Asset Contract (SAC) token client.
@@ -128,9 +129,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Install [Freighter](https://www.freighter.app/), [LOBSTR](https://lobstr.co/), [xBull](https://xbull.app/), or [Albedo](https://albedo.link/), create/import a wallet, and switch it to **Testnet**.
 
-### 5. Run the escrow flow
+### 5. Run the escrow flow or send XLM
 
-See [docs/DEMO.md](docs/DEMO.md) for the full walkthrough.
+Switch to the **Send XLM** tab to make a classic payment:
+
+1. Connect your wallet and ensure it is on Testnet.
+2. If your balance is `0`, click **Fund with Friendbot**.
+3. Enter a destination Stellar address and an amount in XLM.
+4. Add an optional memo.
+5. Click **Send XLM**, sign the transaction in your wallet, and view the transaction hash on Stellar Expert.
+
+For the escrow flow, see [docs/DEMO.md](docs/DEMO.md).
 
 ## Contract API
 
