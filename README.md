@@ -17,6 +17,7 @@ A Next.js dapp for **sending XLM on the Stellar testnet**. Connect a Freighter w
 ## Screenshots
 
 ### Wallet connected state
+
 <img width="1748" height="974" alt="image" src="https://github.com/user-attachments/assets/6f38a542-3452-4ab7-90c3-1ee629d2b3a0" />
 
 ### Balance displayed
