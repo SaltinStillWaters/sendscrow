@@ -1,0 +1,26 @@
+diff --git a/esm/components/shared/button.js b/esm/components/shared/button.js
+index 1796a49008f560dc306965c2722f0424f50478c2..2ab5ef49fdefcc0311c10c851e24bd08d97c84ea 100644
+--- a/esm/components/shared/button.js
++++ b/esm/components/shared/button.js
+@@ -20,7 +20,7 @@ export var ButtonShape;
+     ButtonShape["regular"] = "regular";
+     ButtonShape["icon"] = "icon";
+ })(ButtonShape || (ButtonShape = {}));
+-const defaultClasses = "flex items-center justify-center font-semibold easy-in-out transition leading-none";
++const defaultClasses = "flex items-center justify-center font-semibold ease-in-out transition leading-none";
+ export function Button({ size = ButtonSize.md, mode = ButtonMode.primary, shape = ButtonShape.regular, classes, styles, children, onClick }) {
+     const modeStyle = cx({
+         "border-none bg-primary text-primary-foreground shadow-default hover:opacity-70 focus:opacity-90": mode === ButtonMode.primary,
+diff --git a/script/components/shared/button.js b/script/components/shared/button.js
+index ca87e4047d9b17f13d0a7e2d3d3dd75880fc7502..3c4092aee77013b1aca5fb36980a03edf0a697a3 100644
+--- a/script/components/shared/button.js
++++ b/script/components/shared/button.js
+@@ -24,7 +24,7 @@ var ButtonShape;
+     ButtonShape["regular"] = "regular";
+     ButtonShape["icon"] = "icon";
+ })(ButtonShape || (exports.ButtonShape = ButtonShape = {}));
+-const defaultClasses = "flex items-center justify-center font-semibold easy-in-out transition leading-none";
++const defaultClasses = "flex items-center justify-center font-semibold ease-in-out transition leading-none";
+ function Button({ size = ButtonSize.md, mode = ButtonMode.primary, shape = ButtonShape.regular, classes, styles, children, onClick }) {
+     const modeStyle = (0, twind_js_1.cx)({
+         "border-none bg-primary text-primary-foreground shadow-default hover:opacity-70 focus:opacity-90": mode === ButtonMode.primary,

@@ -14,3 +14,5 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+patchedDependencies:
+  "@creit.tech/stellar-wallets-kit@2.3.0": patches/@creit.tech__stellar-wallets-kit@2.3.0.patch
