@@ -17,22 +17,19 @@ A Next.js dapp for **sending XLM on the Stellar testnet**. Connect a Freighter w
 ## Screenshots
 
 ### Wallet connected state
-
-![Wallet connected on Stellar Testnet showing the address and network badge](./docs/screenshots/wallet-connected.png)
+<img width="1748" height="974" alt="image" src="https://github.com/user-attachments/assets/6f38a542-3452-4ab7-90c3-1ee629d2b3a0" />
 
 ### Balance displayed
 
-![XLM balance displayed with a Fund with Friendbot option for empty accounts](./docs/screenshots/balance-displayed.png)
+<img width="1017" height="512" alt="image" src="https://github.com/user-attachments/assets/7f2d3443-8f9e-44ab-98e6-b73f63197e41" />
 
 ### Successful testnet transaction
 
-![Successful XLM payment on testnet with transaction hash](./docs/screenshots/transaction-success.png)
+<img width="670" height="807" alt="image" src="https://github.com/user-attachments/assets/864726cc-1b81-4cb8-bf2e-4ade9e705f84" />
 
 ### Transaction result shown to the user
 
-![Transaction status card showing success message and Stellar Expert link](./docs/screenshots/transaction-result.png)
-
-> **Note:** The images above are placeholders. Before submitting, run the app locally with Freighter on Testnet, capture the real states, and overwrite the files in `docs/screenshots/`.
+<img width="619" height="148" alt="image" src="https://github.com/user-attachments/assets/75a38b98-7911-4e07-be07-9415b50bdc10" />
 
 ## Documentation
 
