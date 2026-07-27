@@ -8,7 +8,6 @@ export interface UseStellarWalletReturn {
   address: string | null;
   network: string | null;
   loading: boolean;
-  isReconnecting: boolean;
   error: string | null;
   connect: () => Promise<void>;
   disconnect: () => Promise<void>;
@@ -21,32 +20,30 @@ export function useStellarWallet(): UseStellarWalletReturn {
     address,
     network,
     walletType,
-    autoReconnect,
-    isReconnecting,
     error: storeError,
     setWallet,
     clearWallet,
-    setReconnecting,
     setError,
   } = useWalletStore();
 
   const [ready, setReady] = useState(false);
   const [localLoading, setLocalLoading] = useState(false);
   const initStarted = useRef(false);
-  const reconnectStarted = useRef(false);
 
   // Lazy-init the wallets kit once on the client to avoid SSR issues.
   useEffect(() => {
     if (initStarted.current) return;
     initStarted.current = true;
 
+    let unsubscribe: (() => void) | undefined;
     let cancelled = false;
 
     const init = async () => {
       try {
         const { StellarWalletsKit } =
           await import("@creit.tech/stellar-wallets-kit/sdk");
-        const { Networks } = await import("@creit.tech/stellar-wallets-kit");
+        const { Networks, KitEventType } =
+          await import("@creit.tech/stellar-wallets-kit");
         const { FreighterModule } =
           await import("@creit.tech/stellar-wallets-kit/modules/freighter");
         const { LobstrModule } =
@@ -69,6 +66,15 @@ export function useStellarWallet(): UseStellarWalletReturn {
           selectedWalletId: walletType ?? undefined,
         });
 
+        // Persist the wallet selected in the modal so reconnect can preselect it.
+        const sub = StellarWalletsKit.on(
+          KitEventType.WALLET_SELECTED,
+          ({ payload }) => {
+            useWalletStore.setState({ walletType: payload.id });
+          }
+        );
+        unsubscribe = () => sub();
+
         setReady(true);
       } catch (err: unknown) {
         if (!cancelled) {
@@ -86,64 +92,9 @@ export function useStellarWallet(): UseStellarWalletReturn {
     return () => {
       cancelled = true;
       initStarted.current = false;
+      unsubscribe?.();
     };
   }, [walletType, setError]);
-
-  // Attempt a silent reconnect when the kit is ready and we have a persisted wallet.
-  useEffect(() => {
-    if (!ready || !autoReconnect || connected || !address) return;
-    if (reconnectStarted.current) return;
-    reconnectStarted.current = true;
-
-    let cancelled = false;
-
-    const reconnect = async () => {
-      setReconnecting(true);
-      try {
-        const { StellarWalletsKit } =
-          await import("@creit.tech/stellar-wallets-kit/sdk");
-        const { address: reconnectedAddress } =
-          await StellarWalletsKit.authModal();
-        const networkResult = await StellarWalletsKit.getNetwork().catch(
-          () => null
-        );
-
-        if (cancelled) return;
-
-        setWallet({
-          address: reconnectedAddress,
-          network: networkResult?.networkPassphrase ?? network ?? "",
-          walletType: walletType ?? "",
-        });
-      } catch (err: unknown) {
-        if (!cancelled) {
-          clearWallet();
-          if (err instanceof Error) {
-            setError(err.message);
-          }
-        }
-      } finally {
-        if (!cancelled) setReconnecting(false);
-      }
-    };
-
-    void reconnect();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    ready,
-    autoReconnect,
-    connected,
-    address,
-    network,
-    walletType,
-    setWallet,
-    clearWallet,
-    setReconnecting,
-    setError,
-  ]);
 
   const connect = useCallback(async () => {
     if (!ready) {
@@ -154,9 +105,21 @@ export function useStellarWallet(): UseStellarWalletReturn {
     setLocalLoading(true);
     setError(null);
 
+    let unsubscribe: (() => void) | undefined;
+    let selectedWalletId: string | undefined;
+
     try {
       const { StellarWalletsKit } =
         await import("@creit.tech/stellar-wallets-kit/sdk");
+      const { KitEventType } = await import("@creit.tech/stellar-wallets-kit");
+
+      unsubscribe = StellarWalletsKit.on(
+        KitEventType.WALLET_SELECTED,
+        ({ payload }) => {
+          selectedWalletId = payload.id;
+        }
+      );
+
       const { address: addr } = await StellarWalletsKit.authModal();
       const networkResult = await StellarWalletsKit.getNetwork().catch(
         () => null
@@ -165,7 +128,7 @@ export function useStellarWallet(): UseStellarWalletReturn {
       setWallet({
         address: addr,
         network: networkResult?.networkPassphrase ?? "",
-        walletType: "",
+        walletType: selectedWalletId ?? "",
       });
     } catch (err: unknown) {
       if (err instanceof Error) {
@@ -174,6 +137,7 @@ export function useStellarWallet(): UseStellarWalletReturn {
         setError("Failed to connect wallet");
       }
     } finally {
+      unsubscribe?.();
       setLocalLoading(false);
     }
   }, [ready, setWallet, setError]);
@@ -217,8 +181,7 @@ export function useStellarWallet(): UseStellarWalletReturn {
     connected,
     address,
     network,
-    loading: localLoading || isReconnecting,
-    isReconnecting,
+    loading: localLoading,
     error: storeError,
     connect,
     disconnect,

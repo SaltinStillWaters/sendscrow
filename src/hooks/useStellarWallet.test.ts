@@ -8,6 +8,7 @@ const mockDisconnect = vi.fn();
 const mockGetNetwork = vi.fn();
 const mockSignTransaction = vi.fn();
 const mockInit = vi.fn();
+const mockOn = vi.fn();
 
 vi.mock("@creit.tech/stellar-wallets-kit/sdk", () => ({
   StellarWalletsKit: {
@@ -17,11 +18,13 @@ vi.mock("@creit.tech/stellar-wallets-kit/sdk", () => ({
     getNetwork: () => mockGetNetwork(),
     signTransaction: (xdr: string, opts: unknown) =>
       mockSignTransaction(xdr, opts),
+    on: (type: string, callback: unknown) => mockOn(type, callback),
   },
 }));
 
 vi.mock("@creit.tech/stellar-wallets-kit", () => ({
   Networks: { TESTNET: "Test SDF Network ; September 2015" },
+  KitEventType: { WALLET_SELECTED: "wallet_selected" },
 }));
 
 vi.mock("@creit.tech/stellar-wallets-kit/modules/freighter", () => ({
@@ -38,6 +41,7 @@ vi.mock("@creit.tech/stellar-wallets-kit/modules/albedo", () => ({
 }));
 
 const ADDRESS = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M";
+const FREIGHTER_ID = "freighter";
 
 describe("useStellarWallet", () => {
   beforeEach(() => {
@@ -47,6 +51,7 @@ describe("useStellarWallet", () => {
     mockGetNetwork.mockResolvedValue({
       networkPassphrase: "Test SDF Network ; September 2015",
     });
+    mockOn.mockReturnValue(() => {});
   });
 
   it("initializes disconnected", () => {
@@ -66,6 +71,24 @@ describe("useStellarWallet", () => {
 
     await waitFor(() => expect(result.current.connected).toBe(true));
     expect(result.current.address).toBe(ADDRESS);
+  });
+
+  it("captures the selected wallet type on connect", async () => {
+    mockOn.mockImplementation((type, callback) => {
+      if (type === "wallet_selected") {
+        callback({ payload: { id: FREIGHTER_ID } });
+      }
+      return () => {};
+    });
+
+    const { result } = renderHook(() => useStellarWallet());
+    await waitFor(() => expect(mockInit).toHaveBeenCalled());
+
+    await act(async () => {
+      await result.current.connect();
+    });
+
+    expect(useWalletStore.getState().walletType).toBe(FREIGHTER_ID);
   });
 
   it("disconnects a wallet", async () => {

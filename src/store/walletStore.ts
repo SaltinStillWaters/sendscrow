@@ -8,8 +8,6 @@ export interface WalletState {
   address: string | null;
   network: string | null;
   walletType: string | null;
-  autoReconnect: boolean;
-  isReconnecting: boolean;
   error: string | null;
   setWallet: (payload: {
     address: string;
@@ -17,7 +15,6 @@ export interface WalletState {
     walletType: string;
   }) => void;
   clearWallet: () => void;
-  setReconnecting: (value: boolean) => void;
   setError: (error: string | null) => void;
 }
 
@@ -28,8 +25,6 @@ export const useWalletStore = create<WalletState>()(
       address: null,
       network: null,
       walletType: null,
-      autoReconnect: false,
-      isReconnecting: false,
       error: null,
       setWallet: ({ address, network, walletType }) =>
         set({
@@ -37,8 +32,6 @@ export const useWalletStore = create<WalletState>()(
           address,
           network,
           walletType,
-          autoReconnect: true,
-          isReconnecting: false,
           error: null,
         }),
       clearWallet: () =>
@@ -47,11 +40,8 @@ export const useWalletStore = create<WalletState>()(
           address: null,
           network: null,
           walletType: null,
-          autoReconnect: false,
-          isReconnecting: false,
           error: null,
         }),
-      setReconnecting: (value) => set({ isReconnecting: value }),
       setError: (error) => set({ error }),
     }),
     {
@@ -60,7 +50,6 @@ export const useWalletStore = create<WalletState>()(
         address: state.address,
         network: state.network,
         walletType: state.walletType,
-        autoReconnect: state.autoReconnect,
       }),
     }
   )

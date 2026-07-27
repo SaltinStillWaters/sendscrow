@@ -1,54 +1,38 @@
 # Better Payments
 
-A production-grade Next.js dapp for **escrow-based XLM payments** on the Stellar network. Sellers create escrow payment requests and share them as QR codes; buyers fund and release (or dispute/refund) those escrows through a multi-wallet interface. A Soroban smart contract holds funds in escrow, and the app streams contract events in real time.
+A Next.js dapp for **sending XLM on the Stellar testnet**. Connect a Freighter wallet (or any wallet supported by the Stellar Wallets Kit), view your XLM balance, and send classic payments with on-chain confirmation. The app also includes an optional Soroban escrow flow for advanced use cases.
 
-> Configured for **Stellar Testnet** by default. All network endpoints and the contract ID are environment-driven, so migrating to another network is a matter of `.env` values.
-
-## Deployed Contract (Testnet)
-
-The Soroban escrow contract source lives in [`contracts/src/lib.rs`](contracts/src/lib.rs). A build is deployed to Stellar Testnet:
-
-- **Contract ID**: `CDQON4SVEDVMOPJRNM7ISFHVZ3HG64M4XYRO4HWN3ALYMFEZXI6KUTMD`
-- **Explorer**: https://stellar.expert/explorer/testnet/contract/CDQON4SVEDVMOPJRNM7ISFHVZ3HG64M4XYRO4HWN3ALYMFEZXI6KUTMD
-- **Network**: Testnet (`Test SDF Network ; September 2015`)
-
-This ID is also set as `NEXT_PUBLIC_ESCROW_CONTRACT_ID` in `.env.local.example`. To deploy your own build (e.g. after editing the contract or following a testnet reset), run `pnpm contract:deploy` — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — which redeploys, runs `initialize`, and rewrites this ID in `.env.local`.
-
-### Verified contract call
-
-A sample escrow contract invocation on Testnet:
-
-- **Transaction hash**: `a2c40fddb39a183b85831682fe4e94e2ca3095ee4f6fade62d21649490419225`
-- **Stellar Expert**: https://stellar.expert/explorer/testnet/tx/a2c40fddb39a183b85831682fe4e94e2ca3095ee4f6fade62d21649490419225
+> Configured for **Stellar Testnet** by default. All network endpoints are environment-driven, so migrating to another network is a matter of `.env` values.
 
 ## Features
 
-- **Send XLM**: a simple classic payment form with destination, amount, optional memo, and transaction hash feedback.
-- **Multi-wallet support**: Freighter, LOBSTR, xBull, and Albedo (via Stellar Wallets Kit), with silent reconnect persisted across sessions.
-- **Full escrow lifecycle**: create → fund → release, plus **timeout refunds**, **disputes**, and **arbitrated resolution**.
-- **Inter-contract calls**: the escrow contract moves XLM through a configurable Stellar Asset Contract (SAC) token client.
-- **Real-time event log**: Soroban RPC polling with exponential backoff, topic filtering, and pagination.
-- **Production UX**: optimistic updates, toast notifications, skeleton loaders, error boundaries, retry-with-backoff, and 44px touch targets on a responsive mobile-first layout.
+- **Wallet connection**: Connect and disconnect with Freighter, LOBSTR, xBull, or Albedo via the Stellar Wallets Kit.
+- **Balance display**: Fetch and show the connected wallet's XLM balance from Horizon.
+- **Send XLM**: Submit classic Stellar payments on testnet with amount, destination, and optional memo.
+- **Transaction feedback**: See building, signing, submitting, success, and error states, including the transaction hash and a link to Stellar Expert.
+- **Optional escrow flow**: Create, fund, release, dispute, and refund escrows backed by a Soroban smart contract (see [docs/DEMO.md](docs/DEMO.md)).
+- **Production UX**: Toast notifications, skeleton loaders, error boundaries, retry-with-backoff, and responsive mobile-first layout.
 - **Tested**: 16 Rust contract tests + fuzz target, and a Vitest/Testing-Library frontend suite.
-- **CI/CD**: GitHub Actions for tests/build, a deploy workflow, a local deploy script, Docker, and pre-commit hooks.
 
-## Wallet Options Screenshot
+## Screenshots
 
-<img width="1167" height="763" alt="image" src="https://github.com/user-attachments/assets/ad24624f-bd91-4fba-9220-85e81794e521" />
+### Wallet connected state
 
-## Mobile Responsiveness Screenshots
+![Wallet connected on Stellar Testnet showing the address and network badge](./docs/screenshots/wallet-connected.png)
 
-<img width="376" height="850" alt="image" src="https://github.com/user-attachments/assets/34ee3a8c-739a-40d9-ac2c-a68e2db53b80" />
-<img width="781" height="856" alt="image" src="https://github.com/user-attachments/assets/b0a8a9e3-8140-4f59-9a96-6c46271f43e7" />
-<img width="1451" height="860" alt="image" src="https://github.com/user-attachments/assets/aa266746-1ff3-4255-8e12-a1b156f077ed" />
+### Balance displayed
 
-## CI/CD pipeline Screenshot
+![XLM balance displayed with a Fund with Friendbot option for empty accounts](./docs/screenshots/balance-displayed.png)
 
-<img width="1574" height="747" alt="image" src="https://github.com/user-attachments/assets/ac585424-372a-4a83-9e44-0f701b43525c" />
+### Successful testnet transaction
 
-## Test Screenshot
+![Successful XLM payment on testnet with transaction hash](./docs/screenshots/transaction-success.png)
 
-<img width="966" height="392" alt="image" src="https://github.com/user-attachments/assets/49e4165b-3d4c-434e-bcfe-81a79cae8268" />
+### Transaction result shown to the user
+
+![Transaction status card showing success message and Stellar Expert link](./docs/screenshots/transaction-result.png)
+
+> **Note:** The images above are placeholders. Before submitting, run the app locally with Freighter on Testnet, capture the real states, and overwrite the files in `docs/screenshots/`.
 
 ## Documentation
 
@@ -103,7 +87,7 @@ pnpm install
 cp .env.local.example .env.local
 ```
 
-Defaults point to Stellar Testnet. After deploying the escrow contract, set `NEXT_PUBLIC_ESCROW_CONTRACT_ID`.
+Defaults point to Stellar Testnet. The `.env.local.example` file is pre-configured, so you can send XLM immediately after copying it. The escrow contract ID is only required if you want to use the optional escrow flow.
 
 | Variable                         | Required    | Description                                                             |
 | -------------------------------- | ----------- | ----------------------------------------------------------------------- |
@@ -112,7 +96,7 @@ Defaults point to Stellar Testnet. After deploying the escrow contract, set `NEX
 | `NEXT_PUBLIC_SOROBAN_RPC_URL`    | no          | Soroban RPC endpoint                                                    |
 | `NEXT_PUBLIC_NETWORK_PASSPHRASE` | no          | Network passphrase                                                      |
 | `NEXT_PUBLIC_FRIENDBOT_URL`      | no          | Friendbot funding endpoint                                              |
-| `NEXT_PUBLIC_ESCROW_CONTRACT_ID` | **yes**     | Deployed escrow contract ID (validated at load in the browser)          |
+| `NEXT_PUBLIC_ESCROW_CONTRACT_ID` | no          | Deployed escrow contract ID (only needed for the escrow tab)            |
 | `NEXT_PUBLIC_TOKEN_ADDRESS`      | no          | SAC token address used for transfers (defaults to native XLM SAC)       |
 | `ADMIN_ADDRESS`                  | deploy only | Admin set during `initialize` (server-side, not exposed to the browser) |
 | `ESCROW_TIMEOUT_SECONDS`         | deploy only | Default refund timeout (seconds) set at `initialize`                    |
